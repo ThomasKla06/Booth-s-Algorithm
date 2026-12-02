@@ -25,6 +25,19 @@ def toBinary(num):
         binaryNum = twosComplement(binaryNum)
 
     return binaryNum
+#takes in a binary string and returns its decimal value
+def toDecimal(binaryNum):
+    num = 0
+    neg = False
+    if(binaryNum[0] == "1"):
+        neg = True
+        binaryNum = twosComplement(binaryNum)
+
+    for i in range(len(binaryNum)):
+        num += int(binaryNum[i]) * 2 ** (len(binaryNum) - i - 1)
+    if(neg):
+        num *= -1
+    return num
 
 # takes two binary strings and returns a string that is the binary representation of their sum
 def add(num, addTo):
@@ -145,12 +158,15 @@ def main():
         newNum = toBinary(num)
         newNum2 = toBinary(num2)
         print(f"{num} in binary with 8 bits is {newNum}")
+        print(f"{newNum} back to decimal is {toDecimal(newNum)}")
         print(f"{num2} in binary with 8 bits is {newNum2}")
+        print(f"{newNum2} back to decimal is {toDecimal(newNum2)}")
         print(f"Adding {num2} to {num}...")
         num3 = add(newNum, newNum2)
         print(f"{num} and {num2} added together is {num3} in binary")
         num4 = booths(newNum, newNum2)
         print(f"{newNum} and {newNum2} multiplied is {num4} in binary")
+        print(f"{num4} back to decimal is {toDecimal(num4)}. Excpected: {num * num2}")
 
 
 main()
