@@ -85,6 +85,9 @@ def add(num, addTo):
 # converts a positive binary number to its twos complement negative version
 def twosComplement(num):
     negativeNum =""
+    #edge case
+    if(num == "10000000"):
+        return "01111111"
     for i in range(len(num)):
         if num[i] == "1":
             negativeNum += "0"
@@ -103,26 +106,22 @@ def arrSR(num):
     return num
 
 def booths(plier, plicand):
-    product = "0000000000000000"
-    product = add(product, plier)
+    product = "0" * len(plier) + plier + "0"
     pprime = product[:8]
     rest = product[8:]
-    product += "0"
     instruct =""
     # Slices off last two digits of product into a new string
     l2sd = product[-2:]
-    print(f"{"Iteration":<18} | {"Step":<18} | {"Multiplicand":<18} | {"Product":<18}\n")
-    print(f"{"0":<18} | {"Initialize":<18} | {plicand:<18} | {product:<18}\n")
+    print(f"{"Iteration":<18} | {"Step":<18} | {"Multiplicand":<18} | {"Product":<18}")
+    print(f"{"0":<18} | {"Initialize":<18} | {plicand:<18} | {product:<18}")
 
     for i in range(len(plier)):
     
-        pprime = product[:8]
-        rest = product[8:]
+        pprime, rest = product[:8], product[8:]
         l2sd = product[-2:]
+
         if l2sd == "11" or l2sd == "00":
-            product = arrSR(product)
             instruct = "No op, Prod >> 1"
-            l2sd = product[-2:]
         elif l2sd == "01":
             pprime = add(pprime, plicand)
             instruct = "P'=P'+ MC"
@@ -131,13 +130,14 @@ def booths(plier, plicand):
             instruct = "P'=P'- MC"
 
         product = pprime + rest
-        print(f"{i+1:<18} | {instruct:<18} | {plicand:<18} | {product:<18}\n")
+        print(f"{i+1:<18} | {instruct:<18} | {plicand:<18} | {product:<18}")
         product = arrSR(product)
-        print(f"{i+1:<18} | {"Prod >> 1":<18} | {plicand:<18} | {product:<18}\n")
+        print(f"{i+1:<18} | {"Prod >> 1":<18} | {plicand:<18} | {product:<18}")
 
     #slicing off extra bit
     product = product[:-1]
-    print(f"{"Complete":<18} | {"":<18} | {"Final Result":<18} : {product:<18}\n")
+    print(f"{"Complete":<18} | {"":<18} | {"Final Result":<18} : {product:<18}")
+
     return product
 
 
