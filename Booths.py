@@ -55,7 +55,6 @@ def add(num, addTo):
             while(len(addTo) < len(num)):
                 addTo = "0" + addTo
 
-
     for i in range(size):
         if num[size - 1 - i] == "0" and addTo[size - 1 - i] == "0" and carry == "0":
             newNum = "0" + newNum
@@ -144,8 +143,6 @@ def booths(plier, plicand):
 
     return product
 
-
-
 def main():
     num = input("Please enter a number between -128 and +127\n")
     num2 = input("Please enter a second number between -128 and +127\n")
@@ -164,6 +161,5 @@ def main():
         num4 = booths(newNum, newNum2)
         print(f"{newNum} and {newNum2} multiplied is {num4} in binary")
         print(f"{num4} back to decimal is {toDecimal(num4)}. Excpected: {num * num2}")
-
 
 main()
