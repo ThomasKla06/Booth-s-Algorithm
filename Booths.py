@@ -3,14 +3,16 @@ def toBinary(num):
     binaryNum = ""
     neg = False
 
+    #edge cases
+    if num == 0:
+        return "00000000"
+    if num == -128:
+        return "10000000"
+    
     #detect negative numbers
     if num < 0:
         neg = True
         num = abs(num)
-
-    #edge case
-    if num == 0:
-        return "00000000"
 
     while(num > 0):
         if num % 2 == 1:    
@@ -160,6 +162,6 @@ def main():
         newNum2 = toBinary(num2)
         num4 = booths(newNum, newNum2)
         print(f"{newNum} and {newNum2} multiplied is {num4} in binary")
-        print(f"{num4} back to decimal is {toDecimal(num4)}. Excpected: {num * num2}")
+        print(f"{num4} back to decimal is {toDecimal(num4)}. Excpected: {num * num2} or {toBinary(num * num2)}")
 
 main()
