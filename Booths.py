@@ -25,6 +25,7 @@ def toBinary(num):
         binaryNum = twosComplement(binaryNum)
 
     return binaryNum
+
 #takes in a binary string and returns its decimal value
 def toDecimal(binaryNum):
     num = 0
@@ -82,17 +83,19 @@ def add(num, addTo):
             carry = "0"
     return newNum
 
-# converts a positive binary number to its twos complement negative version
+# converts a binary number to its twos complement negative version
 def twosComplement(num):
     negativeNum =""
     #edge case
     if(num == "10000000"):
         return "01111111"
+    
     for i in range(len(num)):
         if num[i] == "1":
             negativeNum += "0"
         elif num[i] == "0":
             negativeNum += "1"
+
     negativeNum = add(negativeNum, "00000001")
     return negativeNum
 
@@ -107,8 +110,6 @@ def arrSR(num):
 
 def booths(plier, plicand):
     product = "0" * len(plier) + plier + "0"
-    pprime = product[:8]
-    rest = product[8:]
     instruct =""
     # Slices off last two digits of product into a new string
     l2sd = product[-2:]
@@ -121,7 +122,7 @@ def booths(plier, plicand):
         l2sd = product[-2:]
 
         if l2sd == "11" or l2sd == "00":
-            instruct = "No op, Prod >> 1"
+            instruct = "No op"
         elif l2sd == "01":
             pprime = add(pprime, plicand)
             instruct = "P'=P'+ MC"
@@ -133,6 +134,8 @@ def booths(plier, plicand):
         print(f"{i+1:<18} | {instruct:<18} | {plicand:<18} | {product:<18}")
         product = arrSR(product)
         print(f"{i+1:<18} | {"Prod >> 1":<18} | {plicand:<18} | {product:<18}")
+        print(f"{" ":<18} | {" ":<18} | {" ":<18} | {" ":<18}")
+
 
     #slicing off extra bit
     product = product[:-1]
