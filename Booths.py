@@ -114,7 +114,7 @@ def booths(plier, plicand):
     # Slices off last two digits of product into a new string
     l2sd = product[-2:]
     print(f"{"Iteration":<18} | {"Step":<18} | {"Multiplicand":<18} | {"Product":<18}")
-    print(f"{"0":<18} | {"Initialize":<18} | {plicand:<18} | {product:<18}")
+    print(f"{"0":<18} | {"Initialize":<18} | {plicand:<18} | {product[:8]} {product[8:-1]} {product[-1]}")
 
     for i in range(len(plier)):
     
@@ -131,15 +131,16 @@ def booths(plier, plicand):
             instruct = "P'=P'- MC"
 
         product = pprime + rest
-        print(f"{i+1:<18} | {instruct:<18} | {plicand:<18} | {product:<18}")
+        print(f"{i+1:<18} | {instruct:<18} | {plicand:<18} | {product[:8]} {product[8:-1]} {product[-1]}")
         product = arrSR(product)
-        print(f"{i+1:<18} | {"Prod >> 1":<18} | {plicand:<18} | {product:<18}")
+        #Python array slicing is so much fun
+        print(f"{i+1:<18} | {"Prod >> 1":<18} | {plicand:<18} | {product[:8]} {product[8:-1]} {product[-1]}")
         print(f"{" ":<18} | {" ":<18} | {" ":<18} | {" ":<18}")
 
 
     #slicing off extra bit
     product = product[:-1]
-    print(f"{"Complete":<18} | {"":<18} | {"Final Result":<18} : {product:<18}")
+    print(f"{"Complete":<18} | {"":<18} | {"Final Result":<18} : {product[:8]} {product[8:]}")
 
     return product
 
@@ -160,13 +161,6 @@ def main():
         print(f"{num} and {num2} are valid numbers")
         newNum = toBinary(num)
         newNum2 = toBinary(num2)
-        print(f"{num} in binary with 8 bits is {newNum}")
-        print(f"{newNum} back to decimal is {toDecimal(newNum)}")
-        print(f"{num2} in binary with 8 bits is {newNum2}")
-        print(f"{newNum2} back to decimal is {toDecimal(newNum2)}")
-        print(f"Adding {num2} to {num}...")
-        num3 = add(newNum, newNum2)
-        print(f"{num} and {num2} added together is {num3} in binary")
         num4 = booths(newNum, newNum2)
         print(f"{newNum} and {newNum2} multiplied is {num4} in binary")
         print(f"{num4} back to decimal is {toDecimal(num4)}. Excpected: {num * num2}")
