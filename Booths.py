@@ -89,7 +89,7 @@ def twosComplement(num):
     negativeNum =""
     #edge case
     if(num == "10000000"):
-        return "01111111"
+        return "010000000"
     
     for i in range(len(num)):
         if num[i] == "1":
